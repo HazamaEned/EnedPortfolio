@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #ede2cc;
+  --color-card: #f6eedd;
+  --color-wash: #e2d4b8;
+  --color-ink: #2a2018;
+  --color-body: #5a4a3b;
+  --color-line: #d3c3a3;
+  --color-line-strong: #b7a27c;
+  --color-accent: #1f4a3a;
+  --color-accent-dark: #163629;
+  --font-sans: var(--font-franklin);
+  --font-display: var(--font-young-serif);
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 2rem;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+dd,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-card);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.on-accent ::selection {
+  background: var(--color-card);
+  color: var(--color-accent);
+}
+
+.on-accent :focus-visible {
+  outline-color: var(--color-card);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
